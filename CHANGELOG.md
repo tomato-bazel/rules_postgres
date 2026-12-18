@@ -68,7 +68,7 @@ tests, so the compiled and source paths cannot drift. Also worth knowing:
 
 ## 0.11.0 — EXISTS over several aliased tables
 
-Third gap found the same way as the two in 0.10.0: by emitting the `savvifi/graph`
+Third gap found the same way as the two in 0.10.0: by emitting the `gnomon-sh/graph`
 substrate schema against this AST.
 
 **`ExprExt.existsInAliasedMany`.** Three of the four RLS policies on `graph.statement`
@@ -103,7 +103,7 @@ Additive — no existing constructor, signature or rendering changes.
 ## 0.10.0 — ALTER TABLE for row-level security, and an opclass on IndexElem
 
 Both gaps were found by emitting a real schema against this AST — the
-`savvifi/graph` substrate, which renders four tables, five indexes and four
+`gnomon-sh/graph` substrate, which renders four tables, five indexes and four
 RLS policies from a Lean catalog. Everything else it needed was already
 here; these were the only two things it could not say.
 

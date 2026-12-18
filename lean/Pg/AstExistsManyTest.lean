@@ -6,7 +6,7 @@ Shape:
   EXISTS (SELECT 1 FROM <t1> AS <a1>, <t2> AS <a2>, … WHERE <cond>)
 
 WHY IT EXISTS. Found the same way as `alterTable`: by emitting a
-real schema against this AST. The savvifi/graph substrate renders
+real schema against this AST. The gnomon-sh/graph substrate renders
 its RLS policies from a Lean catalog, and three of the four on
 `graph.statement` emit fine with `existsInAliasedQualified` — each
 needs a single correlated subquery over `graph.resource`:

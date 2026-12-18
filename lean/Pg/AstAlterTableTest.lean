@@ -8,7 +8,7 @@ ALTER TABLE shape:
 where <action> is one of the four row-level-security toggles.
 
 WHY THESE TWO, AND WHY NOW. Both were found by emitting a real
-schema against this AST — the savvifi/graph substrate, which
+schema against this AST — the gnomon-sh/graph substrate, which
 renders four tables, five indexes and four RLS policies from a
 Lean catalog. Everything else it needed was already here:
 per-column referential actions, IF NOT EXISTS, partial indexes,
