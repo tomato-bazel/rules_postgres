@@ -18,7 +18,7 @@ blocks for `Pg.Catalog.Resolution`. Keeping them on the
 `Snapshot` namespace makes the resolution code read as a
 straight composition of catalog queries.
 
-Moved from Aion's `lean/Aion/Db/Catalog/Snapshot.lean` as part of
+Moved from Gnomon's `lean/Gnomon/Db/Catalog/Snapshot.lean` as part of
 PgAst extraction Phase 1b.
 -/
 

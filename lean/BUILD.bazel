@@ -64,7 +64,7 @@ lean_test(
 )
 
 # Expose all Pg.* Lean source files publicly so cross-repo
-# consumers (e.g. Aion's lean_test targets) can list them in
+# consumers (e.g. Gnomon's lean_test targets) can list them in
 # their own `srcs` for shim-style migrations. rules_lean's
 # lean_test rule doesn't expose a LeanInfo provider for
 # downstream `deps` consumption, so cross-repo Lean source
@@ -153,9 +153,9 @@ lean_main_test(
 # Receiving scaffolding for the PgAst extraction (Phase 1).
 #
 # Currently: empty stub Lean modules at `Pg/*` + `Pg/Catalog/*`.
-# Phase 1 of the extraction (Aion-side drives, target start
+# Phase 1 of the extraction (Gnomon-side drives, target start
 # 2026-06-01) overwrites the stubs with the moved content from
-# `lean/Aion/Db/PgTy.lean`, `PgAst.lean`, `PgPretty.lean`,
+# `lean/Gnomon/Db/PgTy.lean`, `PgAst.lean`, `PgPretty.lean`,
 # `PgRegexAst.lean`, `Catalog.lean` (umbrella), and `Catalog/*`.
 #
 # Full decision trail (8 docs):
@@ -169,11 +169,11 @@ lean_main_test(
 #   ~/Documents/rfcs/narrative/pgast-extraction-pre-phase1-followup.md
 #
 # Note: Pg/RegexAst.lean + Pg/Catalog.lean added 2026-05-25 by the
-# Aion-side agent per the pre-Phase-1 dep audit (commit `c4e49f1`
-# Aion-side; see pre-phase1-followup.md). PgRegexAst is a hard dep
+# Gnomon-side agent per the pre-Phase-1 dep audit (commit `c4e49f1`
+# Gnomon-side; see pre-phase1-followup.md). PgRegexAst is a hard dep
 # of Pg.Ast via `Expr.regexMatch`, so it must land in Phase 1
 # (not Phase 4 as originally scoped). Pg/Catalog.lean is the
-# umbrella re-exporter; Aion's current umbrella is missing
+# umbrella re-exporter; Gnomon's current umbrella is missing
 # `AttributeRef` + `Generated` imports — Phase 1 PR completes them.
 #
 # This `:smoke_test` proves the build wiring on empty stubs: it
@@ -230,7 +230,7 @@ lean_test(
 
 # ─── Pg AST per-constructor smoke tests ────────────────────────────
 #
-# Adopted from Aion's `lean/Aion/Db/PgAst*Test.lean` (Phase C of the
+# Adopted from Gnomon's `lean/Gnomon/Db/PgAst*Test.lean` (Phase C of the
 # Common-Pg consolidation). Each test pins the SQL printer surface +
 # Tightening-E surface-lock for one BodyStmt constructor (or family).
 

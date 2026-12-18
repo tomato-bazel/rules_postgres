@@ -24,8 +24,8 @@ Bool-valued predicates make the consistency theorem a concrete
 existential-witness gymnastics required, and the cost is trivial
 since schemas are concrete data.
 
-The concrete `aionSchema` value (the savvi-studio universal-graph
-tables) and the `aionSchema_consistent` theorem live in
+The concrete `gnomonSchema` value (the downstream application's universal-graph
+tables) and the `gnomonSchema_consistent` theorem live in
 `SchemaExamplesBounds.lean`. Adding a new table to the schema or
 editing FK targets without preserving the corresponding columns
 breaks that proof.

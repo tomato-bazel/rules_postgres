@@ -12,7 +12,7 @@ the printer's output:
 
 A full end-to-end byte-equivalence assertion against
 `pgpb_to_snapshot.c`'s output lives in `pg_sql_catalog_library_lean`'s
-file-level diff_test once the Aion side wires it up.
+file-level diff_test once the Gnomon side wires it up.
 -/
 import Pg.Catalog.SnapshotEmit
 

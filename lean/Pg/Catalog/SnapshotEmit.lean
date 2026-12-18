@@ -6,7 +6,7 @@ the lean_emit-based replacement for `pg_sql_catalog_library`: the
 typed decoder produces a `TopParseResult`, `Pg.Catalog.Fold` folds
 it into a `Snapshot`, and this module prints the result as Lean
 source that downstream consumers (`catalogFromSnapshotWithEnums`,
-Aion's V0 codegen pipeline) import unchanged.
+Gnomon's V0 codegen pipeline) import unchanged.
 
 The emit format matches `pgpb_to_snapshot.c` field-for-field:
 

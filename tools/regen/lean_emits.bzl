@@ -15,7 +15,7 @@ Gate 2 (cargo behavioral diff against real PG bodies) and Gate 3
 verification surface.
 
 Cross-repo loading note: this module is loaded by `lean/BUILD.bazel`,
-which is the entry point cross-repo consumers reach (e.g. Aion's
+which is the entry point cross-repo consumers reach (e.g. Gnomon's
 lean_test targets that list `@rules_postgres//lean:Pg/Ir/...lean`
 files in srcs). It MUST NOT load `@rules_rust` — that's gated behind
 `dev_dependency = True` in rules_postgres' MODULE.bazel and is

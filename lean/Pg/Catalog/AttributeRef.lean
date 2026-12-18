@@ -21,7 +21,7 @@ Column-grounding is therefore mostly schema-coherence work —
 proving that every emitted `field (.var "r") "id"` matches an
 actual `pg_attribute` row in the table aliased as `r`.
 
-Moved from Aion's `lean/Aion/Db/Catalog/AttributeRef.lean` as part
+Moved from Gnomon's `lean/Gnomon/Db/Catalog/AttributeRef.lean` as part
 of PgAst extraction Phase 1b.
 -/
 

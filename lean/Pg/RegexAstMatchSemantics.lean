@@ -1,5 +1,5 @@
 /-
-Aion.Db.PgRegexAstMatchSemantics — soundness setup for the
+Gnomon.Db.PgRegexAstMatchSemantics — soundness setup for the
                                      Brzozowski-derivative matcher.
 
 `PgRegexAstMatch` ships a computable `matches : PgRegexAst →

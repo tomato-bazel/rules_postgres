@@ -1,7 +1,7 @@
 # `tools/catalog_gen/`
 
 Lean-native catalog snapshot generator. Replaces the 631-LOC Python
-generator `gen_catalog_lean.py` (currently Aion-side, scheduled to
+generator `gen_catalog_lean.py` (currently Gnomon-side, scheduled to
 move here on 2026-06-01 per the Phase 1 plan) with a pipeline that
 participates in the same Bazel-native gates as Pg.Ir clusters.
 
@@ -73,12 +73,12 @@ Lean-native pipeline:
 
 The Phase 1 extraction plan (8-doc decision trail under
 `~/Documents/rfcs/narrative/pgast-extraction-*.md`) scheduled the
-Python script's move from Aion to here on 2026-06-01. With the
-Lean-native direction, that move is no longer needed — Aion-side
+Python script's move from Gnomon to here on 2026-06-01. With the
+Lean-native direction, that move is no longer needed — Gnomon-side
 `gen_catalog_lean.py` can be retired in favor of consuming the
 rebuilt `Generated.lean` from rules_postgres.
 
-Pre-move verification still useful: confirm the Aion-side
+Pre-move verification still useful: confirm the Gnomon-side
 Postgres source pin (`postgres_src_repositories.bzl`) aligns with
 rules_postgres' `pg.source(version = "17.6")` so the catalog
 snapshot has the same OIDs on both sides during the transition.

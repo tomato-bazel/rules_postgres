@@ -46,7 +46,7 @@ bazel_dep(name = "rules_lean", version = "0.7.2")
 # never imported, and source-building it cost ~15 min on every CI run that
 # pulled rules_postgres in. Add real requires here + in tools/lake/lakefile.lean
 # when later phases pull in mathlib/cslib.
-# Toolchain version must match Aion's tools/lake/lean-toolchain.
+# Toolchain version must match Gnomon's tools/lake/lean-toolchain.
 lake = use_extension("@rules_lean//lean:lake.bzl", "lake")
 lake.workspace(
     name = "rules_postgres_lake",
@@ -79,13 +79,13 @@ register_toolchains(
 #     include; Pg.Ast's Pattern-A `Ext` slot consumes it (see //lean:BUILD).
 #   * @rules_lang//rules/c — the C/clang AST-dump + struct-diff rule defs that
 #     back Gate 3. The heavy Rust diff tools (//crates/pipeline) stay private
-#     in aion/polyglot, so Gate 3 is dev-only here; the rule loads still
+#     in gnomon/polyglot, so Gate 3 is dev-only here; the rule loads still
 #     resolve for the rest of the build.
 # Public registry (was: premium-private rules_lang + polyglot_ast).
 # 0.3.0 — the atlas gained a generic `Polyglot.Sql.Ast.Stmt` (+ Java);
 # Pg.Stmt's pretty-printer hides it (see lean/Pg/Pretty.lean). Pinned here
 # so rules_postgres CI tests against the same atlas its consumers
-# (aion/sql, aion/lean) force via single_version_override — they now force
+# (gnomon/sql, gnomon/lean) force via single_version_override — they now force
 # 0.4.4, so this tracks them. (The atlas olean itself is tied to a fixed
 # `atlas-v*` release, not the module version, so this does not move it.)
 # 0.4.4 also drops rules_lang's nominal batteries `require` — the same
@@ -133,7 +133,7 @@ register_toolchains(
 # lives in its own namespace and cannot collide. So isolate bought nothing, and it
 # cost every consumer: it is still an experimental parameter, so bazel refuses to
 # even execute this MODULE.bazel unless the ROOT module passes
-# --experimental_isolated_extension_usages. That broke aion/sql's CI outright
+# --experimental_isolated_extension_usages. That broke gnomon/sql's CI outright
 # ("Error computing the main repository mapping: rules_postgres@0.8.0"), and is a
 # tax this module has no business levying on its dependents.
 crate = use_extension(

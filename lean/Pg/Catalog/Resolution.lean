@@ -25,7 +25,7 @@ search_path-injection attacks: an attacker who can prepend a
 schema to `search_path` and create a malicious object in it
 will shadow the legitimate object.
 
-Moved from Aion's `lean/Aion/Db/Catalog/Resolution.lean` as part of
+Moved from Gnomon's `lean/Gnomon/Db/Catalog/Resolution.lean` as part of
 PgAst extraction Phase 1b.
 -/
 

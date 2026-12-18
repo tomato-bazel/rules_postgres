@@ -19,7 +19,7 @@ form — what literally appears in SQL source. Resolution to an
 `Oid` requires a `Snapshot` and a `SearchPath`, which is the job
 of `Pg.Catalog.Resolution`.
 
-Moved from Aion's `lean/Aion/Db/Catalog/RegTypes.lean` as part of
+Moved from Gnomon's `lean/Gnomon/Db/Catalog/RegTypes.lean` as part of
 PgAst extraction Phase 1b.
 -/
 

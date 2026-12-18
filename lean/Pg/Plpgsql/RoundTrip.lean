@@ -105,7 +105,7 @@ the framework. -/
 
 /-- The body of `update_updated_at_column`: assign NEW.updated_at
     to `now()`, return NEW. Mirrors
-    `Aion.Db.V0.AionSchema.TriggerFunctions.updateUpdatedAtColumn.body`. -/
+    `Gnomon.Db.V0.GnomonSchema.TriggerFunctions.updateUpdatedAtColumn.body`. -/
 def updateUpdatedAtBody : List BodyStmt :=
   [ .assignNew "updated_at" (.callBuiltin "now" [])
   , .returnRow .newRow ]

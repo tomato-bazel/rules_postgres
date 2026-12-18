@@ -2,11 +2,11 @@
 Pg.AstSmart — smart constructors for the PG-extension Pg.Ast.Expr
 and Pg.Ast.SelectSource constructors.
 
-The Pattern A factor moved Aion's monolithic `Pg.Ast.Expr` into
+The Pattern A factor moved Gnomon's monolithic `Pg.Ast.Expr` into
 `Polyglot.Sql.Ast.Expr` (generic 32 ctors) + `Pg.Ast.ExprExt` (22
 PG-specific ctors). Construction via `.ext (.callQualified ...)`
 works but is verbose. This module provides smart constructors that
-let existing Aion call sites continue to write
+let existing Gnomon call sites continue to write
 `Pg.Ast.Expr.callQualified callee args` (without source change) by
 defining matching `def`s under `namespace Pg.Ast` that wrap the
 `.ext` indirection.
@@ -14,7 +14,7 @@ defining matching `def`s under `namespace Pg.Ast` that wrap the
 Pattern matches still need to use the `.ext (.X ...)` form (Lean's
 dot patterns can't refer to defs); those sites migrate in-place.
 
-This file extends the `Pg.Ast` namespace from Aion-side — Lean
+This file extends the `Pg.Ast` namespace from Gnomon-side — Lean
 allows namespace extension across modules/repos. Imports of
 `Pg.Ast` automatically see these smart ctors.
 -/

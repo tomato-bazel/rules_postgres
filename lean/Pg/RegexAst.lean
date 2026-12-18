@@ -32,7 +32,7 @@ deliberately excluded. Production patterns must round-trip
 through the AST, and any new operator must be added as a
 constructor here with a sister `toString` arm.
 
-Moved from Aion's `lean/Aion/Db/PgRegexAst.lean` as part of PgAst
+Moved from Gnomon's `lean/Gnomon/Db/PgRegexAst.lean` as part of PgAst
 extraction Phase 1b. The companion `PgRegexAstMatch*` /
 `PgRegexAstMatchSemantics*` modules (the matcher + soundness
 proofs) remain on the Phase 4 schedule.

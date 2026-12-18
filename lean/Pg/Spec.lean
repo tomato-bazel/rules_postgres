@@ -1,5 +1,5 @@
 /-
-Aion.Db.Pg — minimal Lean model of PostgreSQL primitives for the
+Gnomon.Db.Pg — minimal Lean model of PostgreSQL primitives for the
 PG-grounded kernel.
 
 Scope: schema-level constraints only. We don't model SQL queries,
@@ -16,8 +16,8 @@ logic. We model exactly what `db.graph` actually uses:
 
 The ~6 named axioms below are the irreducible PG-contract surface.
 Each currently-axiomatic K-field will be re-proved as a theorem
-derived from these axioms applied to the actual Aion schema (encoded
-in `Aion.Db.V0.GraphSchema`).
+derived from these axioms applied to the actual Gnomon schema (encoded
+in `Gnomon.Db.V0.GraphSchema`).
 
 Design notes (Benzaken-style adaptation):
   * Schemas are first-class Lean values — a `Table` is a record of
@@ -32,7 +32,7 @@ Design notes (Benzaken-style adaptation):
 -/
 
 namespace Pg.Spec
-/-- A SQL type — just the cases the Aion schema uses. Opaque
+/-- A SQL type — just the cases the Gnomon schema uses. Opaque
     elsewhere. -/
 inductive SqlType where
   | bigint : SqlType

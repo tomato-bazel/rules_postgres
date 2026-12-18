@@ -191,7 +191,7 @@ def pg_sql_catalog_library_lean(
       name: output target name; emits `<name>.lean`.
       deps: `sql_ast_library` targets to fold over.
       module_name: Lean `namespace` for the emitted file (e.g.
-        `"Aion.V0.Codegen.SavviInitialSchema"`). Inside it,
+        `"Gnomon.V0.Codegen.AppInitialSchema"`). Inside it,
         `def snapshot : Snapshot` and `def enumLabels` are exported.
       skip_other_bytes: drop bytes of unrecognized DDL stmts in the
         typed decoder output. Default `True` — fold ignores them.

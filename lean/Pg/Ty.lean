@@ -11,8 +11,8 @@ Coverage: every type a column / parameter / callee returns in the
 modeled emit surface gets a constructor here. New types add as
 constructors before they can be referenced.
 
-Moved from Aion's `lean/Aion/Db/PgTy.lean` as part of PgAst
-extraction Phase 1b (see Aion's
+Moved from Gnomon's `lean/Gnomon/Db/PgTy.lean` as part of PgAst
+extraction Phase 1b (see Gnomon's
 `narrative/sql-split-phase-1b-execution-plan.md`).
 -/
 

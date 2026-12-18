@@ -21,7 +21,7 @@ as Lean inductives rather than `Char`, so case analysis on a relation
 exhausts the legal alternatives. The on-disk Postgres encoding (a
 single char) is recovered via `*.toChar`.
 
-Moved from Aion's `lean/Aion/Db/Catalog/Tables.lean` as part of
+Moved from Gnomon's `lean/Gnomon/Db/Catalog/Tables.lean` as part of
 PgAst extraction Phase 1b.
 -/
 

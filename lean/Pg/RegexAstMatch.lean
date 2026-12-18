@@ -1,5 +1,5 @@
 /-
-Aion.Db.PgRegexAstMatch — Brzozowski-derivative matcher for
+Gnomon.Db.PgRegexAstMatch — Brzozowski-derivative matcher for
                             `PgRegexAst`.
 
 Companion to `Pg.RegexAst`. The structured regex AST is

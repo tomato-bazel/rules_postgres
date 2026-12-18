@@ -31,11 +31,11 @@ The contract for adding a new `BodyStmt` constructor:
 
   1. Extend `BodyStmtShape` with a new variant.
   2. Extend `bodyStmtShape`'s pattern match with the new arm.
-  3. Extend `Aion.Db.PgPretty.printBodyStmt` with a rendering rule.
-  4. Extend `Aion.Db.V1.PgTriggerSemantics.runStmt` with the
+  3. Extend `Gnomon.Db.PgPretty.printBodyStmt` with a rendering rule.
+  4. Extend `Gnomon.Db.V1.PgTriggerSemantics.runStmt` with the
      PL/pgSQL semantics of the new shape, OR document why the
      `.undefined` (= "spec undefined") branch is the right answer.
-  5. If `Aion.Db.V1.PgEmit.compileBoolBody` (or any future emit
+  5. If `Gnomon.Db.V1.PgEmit.compileBoolBody` (or any future emit
      compiler) starts producing the new shape, extend the
      corresponding faithfulness theorem to cover it.
 

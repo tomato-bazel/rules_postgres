@@ -153,9 +153,9 @@ jobs:
   # divergence even when Gate 2 (behavioral) passes on sampled inputs.
   #
   # DECOUPLED from public CI: the diff/IR tools live in //crates/pipeline,
-  # which stays private in aion/polyglot (the public @rules_lang ships only the
+  # which stays private in gnomon/polyglot (the public @rules_lang ships only the
   # //rules/c rule *defs*, not the Rust tools). So //tools/regen:gate3_all
-  # cannot resolve here. Gate 3 runs in the private aion/polyglot engine CI,
+  # cannot resolve here. Gate 3 runs in the private gnomon/polyglot engine CI,
   # where crates/pipeline is present. Re-enable here only if those tools are
   # published to the public rules_lang. (Disabled, not deleted, to document the
   # contract + keep re-enabling trivial.)

@@ -154,7 +154,7 @@ registration in this same file. Nothing else changes:
   apply when the module is ROOT, which covers this repo's builds and CI —
   `//lean/...`, the `pg_ir_cluster` `lean_emit` targets under `//tools/regen`,
   and the `sql_toolchain` emit rules all resolve the toolchain as before.
-- **No consumer relied on it.** aion — the only repo that `bazel_dep`s on
+- **No consumer relied on it.** gnomon — the only repo that `bazel_dep`s on
   rules_postgres — registers its own lake workspace via
   `--extra_toolchains=@lake_deps//:lean_toolchain_def` under `--config=lean`, and
   deliberately does NOT register it at module scope for exactly the reason above.
@@ -169,8 +169,8 @@ rules_postgres's `lean-toolchain`, not the consumer's.
 
 The kernel-checked Lean fold has been the production backend since
 0.6.7 and gated by byte-equivalence to the C tool's output. With
-that parity proven on the full savvi initial_schema (1384 stmts,
-across all five catalog tables) AND the downstream `@aion/savvi-db-
+that parity proven on the full downstream initial_schema (1384 stmts,
+across all five catalog tables) AND the downstream `@gnomon/app-db-
 generated` byte-equal-to-fixture diff gate (4927-line TS),
 `pgpb_to_snapshot.c` no longer earns its keep — the diff gate's
 parity reference role is the only thing it was doing.
@@ -199,16 +199,16 @@ DELETED
 
 REPLACEMENT REGRESSION STRATEGY
 
-  Aion's `//ci:pr_gates` now relies on:
+  Gnomon's `//ci:pr_gates` now relies on:
 
-    `savvi_initial_schema_snapshot_diff_test` (new in Aion)
+    `app_initial_schema_snapshot_diff_test` (new in Gnomon)
       Byte-diff between the Lean-fold-emitted
-      `savvi_initial_schema_snapshot_lean.lean` and the committed
-      `expected.savvi_initial_schema_snapshot.lean` (895 lines).
+      `app_initial_schema_snapshot_lean.lean` and the committed
+      `expected.app_initial_schema_snapshot.lean` (895 lines).
       Updates via
-        `bazel run //lean:update_savvi_initial_schema_snapshot`.
+        `bazel run //lean:update_app_initial_schema_snapshot`.
 
-    `v0_codegen_savvi_db_generated_index_diff_test` (already in
+    `v0_codegen_app_db_generated_index_diff_test` (already in
       pr_gates)
       Catches any semantic regression that surfaces in the
       downstream TS emit.
@@ -230,8 +230,8 @@ WHY THE MAJOR-MINOR BUMP
   will fail to load at startup. The macro's replacement
   (`pg_sql_catalog_library_lean`) has the same callsite shape and
   produces the same `.lean` output shape; the only API difference
-  is the symbol name. Aion's own consumers (`savvi_initial_schema_*`,
-  `savvi_ids_*`) migrated in the same release.
+  is the symbol name. Gnomon's own consumers (`app_initial_schema_*`,
+  `app_ids_*`) migrated in the same release.
 
 ## 0.6.7 — Snapshot.toLeanSource printer + pg_sql_catalog_library_lean macro
 
@@ -295,23 +295,23 @@ NEW BAZEL MACRO (`postgres/sql_toolchain.bzl`)
 
 CONSUMER MIGRATION
 
-  Aion's `savvi_initial_schema_snapshot_at_module_path` genrule
-  (downstream of `MainSavviDbGeneratedPackage.lean` → emits
-  `@aion/savvi-db-generated/index.ts`) now sources from
+  Gnomon's `app_initial_schema_snapshot_at_module_path` genrule
+  (downstream of `MainAppDbGeneratedPackage.lean` → emits
+  `@gnomon/app-db-generated/index.ts`) now sources from
   `pg_sql_catalog_library_lean` instead of `pg_sql_catalog_library`.
 
-  The `savvi-db-generated-index.ts` byte-equivalence diff gate
-  (committed `expected.savvi-db-generated-index.ts`) stays green
+  The `app-db-generated-index.ts` byte-equivalence diff gate
+  (committed `expected.app-db-generated-index.ts`) stays green
   after the switch — proving the lean-fold-derived Snapshot is
   semantically identical to what the C tool produced for the full
   4927-line TS output.
 
   The C-tool variant is retained in
-  `savvi_initial_schema_snapshot` under the `*C`-suffixed namespace
-  (`Aion.V0.Codegen.SavviInitialSchemaC`) so
-  `savvi_schema_fold_diff_test` can continue to native_decide that
+  `app_initial_schema_snapshot` under the `*C`-suffixed namespace
+  (`Gnomon.V0.Codegen.AppInitialSchemaC`) so
+  `app_schema_fold_diff_test` can continue to native_decide that
   the two backends produce identical Snapshot values on the full
-  1384-stmt savvi schema. This is the regression gate.
+  1384-stmt downstream schema. This is the regression gate.
 
 REMAINING WORK TO DELETE pgpb_to_snapshot.c (deferred)
 
@@ -324,7 +324,7 @@ REMAINING WORK TO DELETE pgpb_to_snapshot.c (deferred)
 
 ## 0.6.6 — Production-scale byte-equivalence + multi-file decoder
 
-Validates Phase 7's byte-equivalence claim end-to-end on savvi-studio's
+Validates Phase 7's byte-equivalence claim end-to-end on a downstream application's
 full initial_schema (13 .sql files, 1384 stmts, 8 schemas, 56 user
 types, 46 relations, 308 attributes, 268 procs). The Lean fold is now
 proven a drop-in replacement for `pgpb_to_snapshot.c` on real-world
@@ -342,7 +342,7 @@ NEW TOOLING
     opaque payload with `_root_.ByteArray.empty`. Saves ~ms of Lean
     elaboration on each .pgpb byte literal; semantically irrelevant
     because the fold ignores `.other` entirely. Production-scale
-    schemas (savvi's PLpgSQL bodies, DO blocks, GRANT, COMMENT,
+    schemas (a downstream workspace's PLpgSQL bodies, DO blocks, GRANT, COMMENT,
     etc.) need this to stay within Lean's elaboration budget.
 
   `tools/pgpb_to_lean_ast/pgpb_to_lean_ast.c` — set_option header
@@ -362,7 +362,7 @@ NEW TOOLING
 FOLD SEMANTIC ALIGNMENTS
 
   Four discrepancies surfaced and fixed when scaling from smoke
-  fixture to savvi:
+  fixture to the downstream schema:
 
   1. `resolveType` always returned 2249 (record) on miss; the C
      tool's `type_name_to_oid` returns -1 and handlers pick
@@ -395,10 +395,10 @@ FOLD SEMANTIC ALIGNMENTS
   4. Non-typed mode's import-after-set_option ordering — fixed
      by moving the import to the top.
 
-NEW AION-SIDE TEST (`Aion/V0/Codegen/SavviSchemaFoldDiffTest.lean`)
+NEW GNOMON-SIDE TEST (`Gnomon/V0/Codegen/AppSchemaFoldDiffTest.lean`)
 
-  Imports `Aion.V0.Codegen.SavviInitialSchema.snapshot` (C tool
-  output) AND `SavviInitialSchemaTyped.parseResult` (Lean typed
+  Imports `Gnomon.V0.Codegen.AppInitialSchema.snapshot` (C tool
+  output) AND `AppInitialSchemaTyped.parseResult` (Lean typed
   decoder output), runs `Snapshot.ofTopParseResultAugmented`,
   native_decide-asserts equality on:
 
@@ -414,7 +414,7 @@ NEW AION-SIDE TEST (`Aion/V0/Codegen/SavviSchemaFoldDiffTest.lean`)
 REMAINING WORK TO RETIRE THE C CATALOG FOLDER
 
   The Lean fold is now PROVED a drop-in replacement on real
-  savvi data. The remaining migration is consumer-side:
+  downstream data. The remaining migration is consumer-side:
 
     * Write `Snapshot.toLeanSource` printer so a `lean_emit` can
       produce a `.lean` file in the same shape `pgpb_to_snapshot.c`
@@ -478,7 +478,7 @@ CONSUMER-SIDE RETIREMENT
 
   With byte-equivalence proved, the C catalog folder is no longer
   load-bearing for catalog correctness. Production consumers
-  (Aion's `pg_sql_catalog_library`, the `savvi-db-generated`
+  (Gnomon's `pg_sql_catalog_library`, the `app-db-generated`
   pipeline, etc.) can migrate from
   `@rules_postgres//tools/pgpb_to_snapshot` to the typed-decoder +
   Lean-fold chain, after which the C tool can be deleted.
@@ -913,7 +913,7 @@ is permanent — consumers depending on Snapshot semantics should know.
 
 ## 0.5.5 — pgpb_to_snapshot: view column type inference
 
-Lifts the 15 view schemas in savvi-studio's initial schema from
+Lifts the 15 view schemas in a downstream application's initial schema from
 loose `z.unknown()` placeholders to properly-typed values where the
 SELECT projects a direct `tbl.col` reference.
 
@@ -942,7 +942,7 @@ For each `CREATE VIEW <name> AS SELECT ...`:
      expressions, casts, subqueries) stay at `2249` → emit
      pipeline produces `z.unknown()`.
 
-**Measured against savvi-studio's initial schema** (15 views, ~135
+**Measured against a downstream application's initial schema** (15 views, ~135
 total view columns):
 
   * Before: every column emitted as `z.unknown() /* pseudo: record */`.
@@ -1005,14 +1005,14 @@ was silently skipping that carry codegen-relevant catalog state.
     target's column name from either its `name` field or its
     `ColumnRef` payload.
 
-**Measured against savvi-studio's initial_schema** (13 migration files,
+**Measured against a downstream application's initial_schema** (13 migration files,
 1383 stmts total):
 
   * Before: 321 consumed (23%) — 56 user types, 46 relations,
             268 functions.
   * After:  338 consumed (24%) — **+15 views (Workspace,
             HierarchyRootKeys, VDiagnosticMenu, ...) + 2 ALTERs**.
-            The savvi-db-generated TS package gains the 15 view
+            The app-db-generated TS package gains the 15 view
             schemas (rendered as `z.object({ col: z.unknown()
             .nullable(), ... })` placeholders).
 
@@ -1022,7 +1022,7 @@ SelectStmt (16), InsertStmt (10), CreatePolicyStmt (10),
 AlterOwnerStmt (8), VariableSetStmt (37), AlterDefaultPrivilegesStmt
 (3), DropStmt (3), TruncateStmt (2) — none of which carry catalog
 state the codegen pipeline reads. Coverage of the catalog-state-bearing
-DDL surface is now ~complete for the savvi codebase.
+DDL surface is now ~complete for the downstream codebase.
 
 ## 0.5.3 — pgpb_to_lean_ast: C decoder closing the proto → Lean trust chain
 
@@ -1279,8 +1279,8 @@ without the directory prefix.
 
 **Why now**
 
-Motivated by Aion's V0 codegen track wanting to derive
-`Pg.Catalog.Snapshot` values directly from savvi-studio's migration
+Motivated by Gnomon's V0 codegen track wanting to derive
+`Pg.Catalog.Snapshot` values directly from a downstream application's migration
 `.sql` files instead of hand-mirroring them. The full chain
 (0.5.0 layered on the 0.4.3 PgProc fields) is:
 
@@ -1289,7 +1289,7 @@ Motivated by Aion's V0 codegen track wanting to derive
     sql_ast_library              (.pgpb canonical AST)
         ↓ pg_sql_catalog_library (pgpb_to_snapshot)
     Pg.Catalog.Snapshot.lean
-        ↓ functionSpecFromPgProc (Aion-side, 0.4.3 fields)
+        ↓ functionSpecFromPgProc (Gnomon-side, 0.4.3 fields)
     FunctionSpec list → codegen output
 
 Plus an `sql_ast_aspect` for sweeps that need to attach parsed ASTs
@@ -1317,7 +1317,7 @@ All three new fields default to safe sentinels so existing
 procs) compile unchanged. Consumers wanting the precision
 populate them explicitly.
 
-Motivated by Aion's V0 codegen Slice 1 (catalog → FunctionSpec
+Motivated by Gnomon's V0 codegen Slice 1 (catalog → FunctionSpec
 derivation, replacing the hand-coded FunctionSpec list with one
 mechanically built from a `Snapshot`'s `procs`). The new fields
 are the data the deriver needs:
@@ -1348,7 +1348,7 @@ sites (in particular `Pg.Catalog.Generated.bootstrapSnapshot`'s 185
 type entries) compile unchanged; consumers wanting the precision
 populate the fields explicitly.
 
-Motivated by Aion's V0 codegen Slice C, which needs to emit
+Motivated by Gnomon's V0 codegen Slice C, which needs to emit
 `z.array(elementSchema)` for array types and walk domains down to
 their underlying primitive. The extension is additive — no breaking
 changes — so the upgrade is a one-line bazel_dep bump for consumers.

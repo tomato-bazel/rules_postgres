@@ -8,7 +8,7 @@ the supporting types Identifier/FuncParam/Volatility/RowAlias/
 ConflictUpdate/ConflictAction). Pg.Stmt builds the DDL surface
 on top of the Expr/BodyStmt layer.
 
-Moved from Aion's `lean/Aion/Db/PgAst.lean` lines 1295-2128
+Moved from Gnomon's `lean/Gnomon/Db/PgAst.lean` lines 1295-2128
 as part of PgAst extraction Phase 1b Step 3. The split is:
 
   Pg.Ast    — DML / expression layer (Expr, BodyStmt, …)
@@ -17,7 +17,7 @@ as part of PgAst extraction Phase 1b Step 3. The split is:
 Some structures here (ReferentialAction, TableConstraint,
 ColumnDef, IndexElem, CreateIndexStmt, CreateSchemaStmt,
 TriggerTiming/Event/Level) duplicate generic shapes in
-`Polyglot.Sql.Ast`. The duplicates exist because Aion's
+`Polyglot.Sql.Ast`. The duplicates exist because Gnomon's
 versions reference Pg-specific types (`Pg.Ast.Expr`,
 `Pg.Ty.PgType`) directly — de-duplication against the
 parameterized Polyglot generics is a follow-up cleanup.
@@ -480,7 +480,7 @@ def ReferentialAction.toSql : ReferentialAction → String
 /-- A table-level constraint. Mirrors libpg_query's `Constraint`
     node, discriminated by `contype`. The constructors cover the
     subset our emitter produces; CHECK / EXCLUDE constraints will
-    join as savvi-studio's schema requires.
+    join as a downstream application's schema requires.
 
     All variants render as `CONSTRAINT name <body>` when an explicit
     name is provided, or anonymous `<body>` otherwise (postgres
@@ -710,7 +710,7 @@ deriving DecidableEq
     `CreateSchemaStmt` for the subset we emit:
       * named schema
       * optional `IF NOT EXISTS` (idempotent migration shape)
-      * optional `AUTHORIZATION <role>` clause (most savvi-studio
+      * optional `AUTHORIZATION <role>` clause (most downstream
         schemas use this to assign an owner role)
     Production usage in `db/migrations/000_initial_schema/`: 7
     unique schemas (`auth`, `audit`, `graph`, `ids`, `queries`,
@@ -741,7 +741,7 @@ deriving DecidableEq
       * optional banner comment
 
     DOMAIN is postgres's mechanism for refining a base type with
-    a validation predicate. The savvi-studio schema uses it for
+    a validation predicate. The downstream application's schema uses it for
     `ids.dns_name` (RFC 1035), `ids.dns_label` (RFC 1123),
     `ids.pg_identifier` (lowercase + 63-char limit), and
     `ids.bit_count` (1..63 range). Each becomes one
@@ -771,7 +771,7 @@ deriving DecidableEq
 
 /-- The shape of a `CREATE TYPE` statement. Postgres supports
     composite (record-like) types and enum types as the two
-    structural forms we need for the savvi-studio schema.
+    structural forms we need for the downstream application's schema.
 
     Mirrors libpg_query's `CompositeTypeStmt` / `CreateEnumStmt`
     split. -/
@@ -785,7 +785,7 @@ deriving DecidableEq
 /-- A complete CREATE TYPE statement. Mirrors libpg_query's
     `CompositeTypeStmt` / `CreateEnumStmt` for the subset we emit.
 
-    The savvi-studio schema uses CREATE TYPE for composite records
+    The downstream application's schema uses CREATE TYPE for composite records
     (e.g. `queries.page_info`, `queries.cursor`,
     `graph.statement_input`) and enums (e.g.
     `graph.traversal_direction`). Each becomes one
@@ -898,7 +898,7 @@ structure AlterTableStmt where
   banner : List String := []
 deriving DecidableEq, Repr
 
-/-- A top-level SQL statement. Grows as the savvi-studio schema sweep
+/-- A top-level SQL statement. Grows as the downstream application's schema sweep
     encounters new shapes. -/
 inductive Stmt where
   | createFunction               : CreateFunctionStmt → Stmt

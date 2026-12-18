@@ -5,7 +5,7 @@ Phase 3 of the libpg_query integration. Pure structural walk:
 each constructor of `PgAst.Stmt` / `PgAst.BodyStmt` / `PgAst.Expr`
 maps to a fixed SQL fragment. No domain logic, no boolean flattening,
 no IF-chain compilation — those upstream steps live in
-`Aion.Db.V1.PgEmit` so this file stays a faithful AST→string renderer
+`Gnomon.Db.V1.PgEmit` so this file stays a faithful AST→string renderer
 (the analogue of libpg_query's `pg_query_deparse_protobuf`, but in
 Lean and over our restricted node set).
 
@@ -98,7 +98,7 @@ def printExpr : Expr → String
       "(" ++ printExpr e ++ " IS NULL)"
   | .ext (.typeCastPg e t) =>
       "(" ++ printExpr e ++ "::" ++ t.toSql ++ ")"
-  -- Generic String-typed cast (from Polyglot.Sql.Ast). Aion code
+  -- Generic String-typed cast (from Polyglot.Sql.Ast). Gnomon code
   -- uses `.typeCastPg` exclusively (which carries Pg.Ty.PgType);
   -- the generic arm is present only for exhaustivity on the
   -- factored Expr inductive.
@@ -346,7 +346,7 @@ def printBanner (lines : List String) : String :=
 /-- Render the optional `SECURITY DEFINER` / `SET search_path`
     block. False → "" (default INVOKER). The search_path is
     hardcoded to `graph, public, pg_temp` — the production
-    convention for definer-rights functions in Aion. -/
+    convention for definer-rights functions in Gnomon. -/
 def printSecurityDefiner (secDef : Bool) : String :=
   if secDef then
     "SECURITY DEFINER\nSET search_path = graph, public, pg_temp\n"

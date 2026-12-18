@@ -1,8 +1,8 @@
 /-
 Pg.Ast — Postgres-specific extensions to the generic SQL atlas.
 
-Pattern A factor of the original monolithic PgAst.lean (Aion's
-`lean/Aion/Db/PgAst.lean`): the 32 generic SQL Expr constructors
+Pattern A factor of the original monolithic PgAst.lean (Gnomon's
+`lean/Gnomon/Db/PgAst.lean`): the 32 generic SQL Expr constructors
 live in `@rules_lang//lean/Polyglot/Sql/Ast.lean`; this module
 adds the 22 PG-specific Expr constructors as `ExprExt`, the
 7 PG-specific SelectSource constructors as `SelectSourceExt`, the
@@ -14,11 +14,11 @@ adds the 22 PG-specific Expr constructors as `ExprExt`, the
 expression type. Constructor-style construction works via the
 generic ctors (`Expr.var`, `Expr.eq`, `Expr.litConst`, …) AND the
 PG ones routed through the `.ext` hatch (`Expr.ext
-(ExprExt.callQualified …)`). Aion-side smart constructors keep
+(ExprExt.callQualified …)`). Gnomon-side smart constructors keep
 call-site usage ergonomic.
 
-Moved from Aion's `lean/Aion/Db/PgAst.lean` as part of PgAst
-extraction Phase 1b — see Aion's
+Moved from Gnomon's `lean/Gnomon/Db/PgAst.lean` as part of PgAst
+extraction Phase 1b — see Gnomon's
 `narrative/sql-split-phase-1b-execution-plan.md`. The Create*Stmt
 top-level statement structures (CreateFunctionStmt,
 CreateSqlFunctionStmt, etc.) land in a sibling `Pg.Stmt` module
@@ -26,7 +26,7 @@ in a follow-up sub-step; they don't need the mutual-recursion
 treatment that Expr/SelectSource require.
 
 The `infinity` literal moved from the generic LitConst into
-`ExprExt.infinity` (it's PG-specific — Aion call sites using
+`ExprExt.infinity` (it's PG-specific — Gnomon call sites using
 `LitConst.infinity` migrate to `Expr.ext .infinity` via the
 shim's smart constructor).
 -/

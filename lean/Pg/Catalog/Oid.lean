@@ -15,7 +15,7 @@ PgAst identifier fields migrate to `Catalog.Ref`, an admin function
 that "accidentally" references a proc oid where a relation oid is
 expected becomes a Lean type error rather than a runtime SQL error.
 
-Moved from Aion's `lean/Aion/Db/Catalog/Oid.lean` as part of
+Moved from Gnomon's `lean/Gnomon/Db/Catalog/Oid.lean` as part of
 PgAst extraction Phase 1b.
 -/
 

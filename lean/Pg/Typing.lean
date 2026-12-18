@@ -139,7 +139,7 @@ inductive HasTy (cat : SigCatalog) : TyCtx → Expr → PgType → Prop
   -- The caller of this rule supplies the inner context that
   -- reflects the table's columns; tying that to a real schema
   -- is Tightening D's territory (cross-statement consistency
-  -- against `aionSchema`), kept decoupled here.
+  -- against `gnomonSchema`), kept decoupled here.
   | existsIn  (Γouter Γinner : TyCtx) (table : String) (cond : Expr)
               (hCond : HasTy cat (mergeCtx Γinner Γouter) cond .boolean) :
                 HasTy cat Γouter (.existsIn table cond) .boolean

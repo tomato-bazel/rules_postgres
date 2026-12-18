@@ -608,7 +608,7 @@ static void emit_parse_result(FILE *o,
     } else {
         fprintf(o, "import Pg.Query.Generated\n\n");
     }
-    /* Elaborating very long TopRawStmt lists (savvi initial_schema
+    /* Elaborating very long TopRawStmt lists (downstream initial_schema
      * = 1384 stmts) overruns Lean's default recursion / heartbeat
      * limits. Bumping these once at the top is cheaper than per-
      * consumer overrides. maxRecDepth scales with list length;
@@ -668,7 +668,7 @@ int main(int argc, char **argv) {
     int skip_other_bytes = 0;
     /* Inputs are collected in argv order. Caller supplies them in
      * the order the resulting catalog fold should see (e.g.
-     * lexicographic by filename for savvi's `010_*.sql`,
+     * lexicographic by filename for a downstream workspace's `010_*.sql`,
      * `020_*.sql`, …). */
     const char **inputs = (const char **)calloc(argc, sizeof(char *));
     size_t n_inputs = 0;

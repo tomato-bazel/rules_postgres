@@ -8,7 +8,7 @@ the imports actually resolve. Run by `:smoke_test` in `lean/BUILD.bazel`.
 Once Phase 1 of the PgAst extraction lands real content, this smoke
 test stays in place as a structural assertion that the receiving
 modules continue to load cleanly. It does NOT exercise the moved
-content's semantics — that's Aion's existing test suite's job.
+content's semantics — that's Gnomon's existing test suite's job.
 
 See: ~/Documents/rfcs/narrative/pgast-extraction-*.md
 -/

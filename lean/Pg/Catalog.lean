@@ -28,8 +28,8 @@ Modules:
 Downstream consumers `import Pg.Catalog` to get the full model in
 one go.
 
-Moved from Aion's `lean/Aion/Db/Catalog.lean` umbrella as part of
-PgAst extraction Phase 1b. Aion's original umbrella was missing
+Moved from Gnomon's `lean/Gnomon/Db/Catalog.lean` umbrella as part of
+PgAst extraction Phase 1b. Gnomon's original umbrella was missing
 `AttributeRef` (shipped 2026-05-25, commit `49bd3a9`) and
 `Generated` — completed here.
 -/
