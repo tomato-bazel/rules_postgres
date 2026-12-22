@@ -1,4 +1,7 @@
 load("@rules_postgres//postgres:meson.bzl", "pg_meson_configure")
+load(":bison_data.bzl", "bison_data")
+
+bison_data(name = "bison_skeletons", srcs = ["@bison//:bison_pkgdata"])
 
 # Run hermetic `meson setup` against Postgres 17 source and capture
 # compile_commands.json. Output is consumable by any downstream tool
@@ -14,5 +17,14 @@ pg_meson_configure(
     name = "pg17_compdb",
     srcs = ["@postgres_src//:all_source"],
     marker = "@postgres_src//:meson.build",
+    auxiliary_tools = ["@bison//:bison", "@flex//:flex"],
+    auxiliary_tool_environment = {
+        ":bison_skeletons": "BISON_PKGDATADIR",
+        "@m4//:m4": "M4",
+    },
+    required_custom_outputs = [
+        "src/backend/parser/gram.c",
+        "src/backend/parser/scan.c",
+    ],
     visibility = ["//visibility:public"],
 )

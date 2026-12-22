@@ -27,7 +27,11 @@ bazel_dep(name = "rules_shell", version = "0.6.1")
 # rules_meson; rules_postgres consumes its `meson_configure` rule and
 # wraps it with PG-specific option defaults + the pg_config.h overlay
 # pre-removal list.
-bazel_dep(name = "rules_meson", version = "0.0.1")
+bazel_dep(name = "rules_meson", version = "0.0.2")
+
+bazel_dep(name = "flex", version = "2.6.4.bcr.10", dev_dependency = True)
+bazel_dep(name = "bison", version = "3.8.2.bcr.13", dev_dependency = True)
+bazel_dep(name = "m4", version = "1.4.21.bcr.8", dev_dependency = True)
 
 # Lean toolchain. Used by `lean/Pg/*` — the typed PG AST + emit
 # infrastructure that lands here under the PgAst extraction (see
