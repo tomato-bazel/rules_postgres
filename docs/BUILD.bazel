@@ -1,45 +1,27 @@
-load("@bazel_skylib//rules:diff_test.bzl", "diff_test")
-load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
-load("@stardoc//stardoc:stardoc.bzl", "stardoc")
+load("@rules_readme//readme:module.bzl", "api_docs", "module_readme")
 
-package(default_visibility = ["//visibility:public"])
-
-# Reference docs are stardoc-generated *and* committed to source. The
-# diff_test gates assert the committed file matches what stardoc
-# produces from the .bzl docstrings; CI fails if someone changes a rule
-# without running `bazel run //docs:update`.
-
-stardoc(
-    name = "defs_doc",
-    out = "defs.md.generated",
-    input = "//postgres:defs.bzl",
-    deps = ["//postgres:defs_bzl"],
-)
-
-stardoc(
-    name = "extensions_doc",
-    out = "extensions.md.generated",
-    input = "//postgres:extensions.bzl",
-    deps = ["//postgres:extensions_bzl"],
-)
-
-diff_test(
-    name = "defs_doc_up_to_date",
-    file1 = "defs.md",
-    file2 = ":defs_doc",
-)
-
-diff_test(
-    name = "extensions_doc_up_to_date",
-    file1 = "extensions.md",
-    file2 = ":extensions_doc",
-)
-
-sh_binary(
+# bazel run //docs:update writes these pages from the docstrings.
+api_docs(
     name = "update",
-    srcs = ["update.sh"],
-    data = [
-        ":defs_doc",
-        ":extensions_doc",
-    ],
+    docs = {
+        "defs.md": [
+            "//postgres:defs.bzl",
+            "//postgres:defs_bzl",
+        ],
+        "extensions.md": [
+            "//postgres:extensions.bzl",
+            "//postgres:extensions_bzl",
+        ],
+    },
+)
+
+# The README is generated: edit README.md.tmpl, then bazel run //docs:module_readme.write.
+module_readme(
+    name = "module_readme",
+    setup = """
+pg = use_extension("@rules_postgres//postgres:extensions.bzl", "pg")
+pg.query(version = "17-6.2.2")
+use_repo(pg, "libpg_query")
+""",
+    template = "README.md.tmpl",
 )

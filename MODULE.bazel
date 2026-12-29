@@ -100,8 +100,8 @@ bazel_dep(name = "rules_lang", version = "0.4.4")
 # hosted-LLM dependency.
 bazel_dep(name = "rules_lora", version = "0.0.1", dev_dependency = True)
 
-# Dev-only: only loaded by docs/BUILD.bazel.
-bazel_dep(name = "stardoc", version = "0.7.2", dev_dependency = True)
+# Dev-only: generates README.md and docs/.
+bazel_dep(name = "rules_readme", version = "0.0.5", dev_dependency = True)
 
 # Dev-only: rules_rust drives Gate 2 (cluster behavioral diff-test) —
 # every cluster registers a rust_library + cc_library under //rust:
