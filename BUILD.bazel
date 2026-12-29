@@ -19,3 +19,5 @@ alias(
     name = "gates",
     actual = "//tools/regen:gates_all",
 )
+
+exports_files(["README.md"])

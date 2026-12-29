@@ -10,7 +10,7 @@ common --experimental_isolated_extension_usages
 # (0.2.0, with the Lean atlas + //rules/c defs), rules_lora, rules_meson,
 # rules_github, rules_lean — now resolves from the public registry. The
 # defunct premium-private registry has been removed.
-common --registry=https://registry.fastverk.com/
+common --registry=https://registry.tbzl.dev/
 common --registry=https://bcr.bazel.build/
 
 # Credential helper for GitHub tarball fetches — forwards `gh auth token`
@@ -22,3 +22,6 @@ common --credential_helper=codeload.github.com=%workspace%/tools/credhelper/gh-c
 
 test --test_output=errors
 test --test_summary=terse
+
+# Docs need protoc. Take the released binary instead of compiling it for minutes.
+build --@@protobuf+//bazel/toolchains:prefer_prebuilt_protoc=true
